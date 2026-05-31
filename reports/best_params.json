@@ -1,0 +1,20 @@
+{
+  "Linear Regression": {
+    "model__fit_intercept": true
+  },
+  "Decision Tree Regressor": {
+    "model__max_depth": 5,
+    "model__min_samples_split": 10
+  },
+  "Random Forest Regressor": {
+    "model__max_depth": 10,
+    "model__min_samples_split": 5,
+    "model__n_estimators": 200
+  },
+  "Gradient Boosting Regressor": {
+    "model__learning_rate": 0.05,
+    "model__max_depth": 3,
+    "model__min_samples_split": 5,
+    "model__n_estimators": 100
+  }
+}
