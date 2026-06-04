@@ -12,6 +12,7 @@ from src.predict import (
     load_model,
     predict_student_score,
 )
+from src.train import train_models
 
 
 st.set_page_config(
@@ -23,8 +24,41 @@ st.set_page_config(
 
 @st.cache_resource
 def get_artifact():
-    """Cache the trained model artifact."""
-    return load_model(MODEL_PATH)
+    """Cache the trained model artifact, rebuilding stale pickle files when needed."""
+    try:
+        return load_model(MODEL_PATH), None
+    except Exception as exc:
+        if not _should_retrain_model(exc):
+            raise
+
+        artifact = train_models()
+        return artifact, (
+            "The saved model artifact was incompatible with this deployment "
+            "environment, so the app rebuilt it automatically."
+        )
+
+
+def _should_retrain_model(exc: Exception) -> bool:
+    """Detect deployment-safe cases where retraining is better than crashing."""
+    message = str(exc).lower()
+    retrain_markers = (
+        "model file not found",
+        "numpy._core",
+        "no module named",
+        "pickle",
+        "incompatible",
+        "scikit-learn",
+        "sklearn",
+    )
+    retrainable_types = (
+        FileNotFoundError,
+        ModuleNotFoundError,
+        ImportError,
+        AttributeError,
+        EOFError,
+        ValueError,
+    )
+    return isinstance(exc, retrainable_types) or any(marker in message for marker in retrain_markers)
 
 
 def show_training_outputs() -> None:
@@ -53,11 +87,15 @@ def main() -> None:
     st.caption("Real-time ML inference using attendance, study habits, previous scores, and learning context.")
 
     try:
-        artifact = get_artifact()
+        with st.spinner("Preparing model artifact..."):
+            artifact, artifact_status = get_artifact()
     except Exception as exc:
         st.error(str(exc))
         st.code("python -m src.train", language="bash")
         st.stop()
+
+    if artifact_status:
+        st.info(artifact_status)
 
     input_col, result_col = st.columns([0.9, 1.1])
 
