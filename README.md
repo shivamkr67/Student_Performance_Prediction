@@ -1,8 +1,6 @@
 # Student Performance Prediction System
 
-Production-ready machine learning project that predicts a student's final academic score using attendance, study hours, previous grades, parental education, internet access, extracurricular activities, and other education-related factors.
-
-The project is designed for AI/ML internship portfolios, placement submissions, and entry-level Machine Learning Engineer resumes.
+Machine learning project that predicts a student's final academic score using attendance, study hours, previous grades, parental education, internet access, extracurricular activities, and other education-related factors.
 
 ## Project Overview
 
@@ -45,7 +43,7 @@ Key raw features include:
 - `schoolsup`, `famsup`, `paid`: support-related variables
 - `health`, `goout`, `failures`, and other student context features
 
-Engineered production features include:
+Engineered app features include:
 
 - `previous_score`
 - `attendance_percent`
@@ -179,7 +177,7 @@ Selected best model: `Gradient Boosting Regressor`
 
 ## Visualizations
 
-Generated visualizations:
+Training visualizations:
 
 - Correlation heatmap
 - Missing values analysis
@@ -201,7 +199,7 @@ Streamlit app verification screenshot:
 
 ![Streamlit App](reports/visualizations/streamlit_app_screenshot.png)
 
-Generated project plots:
+Project plots:
 
 ![Correlation Heatmap](reports/visualizations/correlation_heatmap.png)
 ![Feature Importance](reports/visualizations/feature_importance_plot.png)
@@ -269,15 +267,15 @@ The app returns:
 - Performance Category
 - Confidence Indicator
 
-## Resume Alignment
+## Implementation Notes
 
-This project supports these resume bullets:
+Main parts implemented in this project:
 
-- Developed a predictive ML model to forecast student academic performance.
-- Performed data preprocessing, feature engineering, and visualization on educational datasets.
-- Applied regression algorithms using Scikit-learn.
-- Improved model accuracy through preprocessing, cross-validation, and hyperparameter tuning.
-- Built an interactive Streamlit application for real-time prediction and model insights.
+- Data preprocessing and feature engineering on the UCI Student Performance dataset
+- Regression model comparison using Scikit-learn
+- Hyperparameter tuning with GridSearchCV
+- Model evaluation with R2, MAE, MSE, and RMSE
+- Streamlit interface for real-time score prediction and model insights
 
 ## Future Improvements
 
